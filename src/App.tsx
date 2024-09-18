@@ -1,11 +1,6 @@
 import BudgetForm from "./components/BudgetForm"
-import { useBudget } from "./hooks/useBudget.hook"
 
 function App() {
-
-  const {state, dispatch} = useBudget();
-
-  console.log(state, dispatch)
 
   return (
     <>
