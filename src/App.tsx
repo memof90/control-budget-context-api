@@ -1,11 +1,11 @@
-import { useContext } from "react"
 import BudgetForm from "./components/BudgetForm"
-import { BudgetContext } from "./context/budget.context"
+import { useBudget } from "./hooks/useBudget.hook"
 
 function App() {
 
-  const context = useContext(BudgetContext);
-  console.log(context)
+  const {state, dispatch} = useBudget();
+
+  console.log(state, dispatch)
 
   return (
     <>
