@@ -1,9 +1,10 @@
-import { categories } from "../data/categories";
-import DatePicker from "react-date-picker";
-import "react-date-picker/dist/DatePicker.css";
 import "react-calendar/dist/Calendar.css";
-import { useState, ChangeEvent, FormEvent } from "react";
+import "react-date-picker/dist/DatePicker.css";
+import { categories } from "../data/categories";
 import { DraftExpense, Value } from "../types";
+import { useBudget } from "../hooks/useBudget.hook";
+import { useState, ChangeEvent, FormEvent } from "react";
+import DatePicker from "react-date-picker";
 import ErrorMessage from "./ErrorMessage";
 
 const ExpenseForm = () => {
@@ -15,6 +16,8 @@ const ExpenseForm = () => {
   });
 
   const [error, setError] = useState('');
+  
+  const {dispatch} = useBudget();
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLSelectElement>
@@ -42,6 +45,11 @@ const ExpenseForm = () => {
       setError('All Fileds mandatory!')
       return
     }
+
+    // Add new expenses
+
+    dispatch({type: 'add-expense', payload: {expense}})
+    
   }
 
   return (
