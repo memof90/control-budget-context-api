@@ -49,6 +49,14 @@ const ExpenseForm = () => {
     // Add new expenses
 
     dispatch({type: 'add-expense', payload: {expense}})
+
+    // restar State
+    setExpense({
+      amount: 0,
+      expenseName: "",
+      category: "",
+      date: new Date(),
+    })
     
   }
 
