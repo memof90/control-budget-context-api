@@ -1,24 +1,26 @@
-import { Fragment } from 'react'
-import { PlusCircleIcon } from '@heroicons/react/24/solid'
-import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/react'
-import { useBudget } from '../hooks/useBudget.hook'
+import { Fragment } from "react";
+import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import {
+  Dialog,
+  DialogPanel,
+  Transition,
+  TransitionChild,
+} from "@headlessui/react";
+import { useBudget } from "../hooks/useBudget.hook";
+import ExpenseForm from "./ExpenseForm";
 
 export default function ExpenseModal() {
+  const { state, dispatch } = useBudget();
 
-    const {state,dispatch} = useBudget();
+  const handleShowModal = () => dispatch({ type: "show-modal" });
 
-    const handleShowModal = () => dispatch({type: 'show-modal'});
-
-    const handleCloseModal = () => dispatch({type: 'close-modal'});
+  const handleCloseModal = () => dispatch({ type: "close-modal" });
 
   return (
     <>
       <div className="fixed right-5 bottom-5 flex items-center justify-center">
-        <button
-          type="button"
-          onClick={handleShowModal}
-        >
-          <PlusCircleIcon className='w-16 h-16 text-blue-600 rounded-full' />
+        <button type="button" onClick={handleShowModal}>
+          <PlusCircleIcon className="w-16 h-16 text-blue-600 rounded-full" />
         </button>
       </div>
 
@@ -48,9 +50,7 @@ export default function ExpenseModal() {
                 leaveTo="opacity-0 scale-95"
               >
                 <DialogPanel className="w-full max-w-3xl transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
-    
-
-    
+                  <ExpenseForm />
                 </DialogPanel>
               </TransitionChild>
             </div>
@@ -58,5 +58,5 @@ export default function ExpenseModal() {
         </Dialog>
       </Transition>
     </>
-  )
+  );
 }
