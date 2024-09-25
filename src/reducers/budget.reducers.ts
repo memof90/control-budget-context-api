@@ -10,13 +10,13 @@ export type BudgetActions =
 export type BudgetState = {
   budget: number;
   modal: boolean;
-  expenses: Expense[]
+  expense: Expense[]
 };
 
 export const initialState: BudgetState = {
   budget: 0,
   modal: false,
-  expenses: []
+  expense: []
 };
 
 const createExpense = (draftExpense: DraftExpense): Expense => {
@@ -57,7 +57,7 @@ export const budgetReducer = (
 
     return {
       ...state,
-      expense: [...state.expenses, expense],
+      expense: [...state.expense, expense],
       modal: false
     };
   }
