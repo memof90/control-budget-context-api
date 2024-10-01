@@ -1,15 +1,10 @@
-import { useMemo } from "react";
 import { useBudget } from "../hooks/useBudget.hook"
 import AmountDisplay from "./AmountDisplay"
 
 
 const BudgetTracker = () => {
 
-    const {state} = useBudget();
-
-    const totalExepenses = useMemo(() => state.expense.reduce((total, expense) => expense.amount + total, 0),[state.expense]);
-
-    const remainigBudget = state.budget - totalExepenses;
+    const {state, totalExepenses, remainigBudget} = useBudget();
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

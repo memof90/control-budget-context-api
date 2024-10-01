@@ -16,8 +16,8 @@ const ExpenseForm = () => {
   });
 
   const [error, setError] = useState("");
-
-  const { state, dispatch } = useBudget();
+  const [previousAmount, setPreviousAmount] = useState(0);
+  const { state, dispatch, remainigBudget} = useBudget();
 
   useEffect(() => {
     if (state.editId) {
@@ -25,6 +25,7 @@ const ExpenseForm = () => {
         (currentExpense) => currentExpense.id === state.editId
       )[0];
       setExpense(editingExpense);
+      setPreviousAmount(editingExpense.amount)
     }
   }, [state.editId, state.expense]);
 
@@ -55,6 +56,12 @@ const ExpenseForm = () => {
       return;
     }
 
+    // Valid not passed to limit budget 
+    if ((expense.amount - previousAmount) > remainigBudget) {
+      setError("This expense exceed limit!");
+      return;
+    }
+
     // Add new expenses or ipdated expenses
 
     if (state.editId) {
@@ -73,6 +80,7 @@ const ExpenseForm = () => {
       category: "",
       date: new Date(),
     });
+    setPreviousAmount(0);
   };
 
   return (
