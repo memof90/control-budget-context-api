@@ -17,12 +17,23 @@ export type BudgetState = {
   editId: Expense['id']
 };
 
+const initialBugdet = (): number => {
+  const localStorageBudget = localStorage.getItem("budget")
+  return localStorageBudget ? +localStorageBudget: 0
+}
+
+const localStorageExpenses = (): Expense[] => {
+    const localStorageExpenses = localStorage.getItem("expense")
+    return localStorageExpenses ? JSON.parse(localStorageExpenses): []
+}
+
 export const initialState: BudgetState = {
-  budget: 0,
+  budget: initialBugdet(),
   modal: false,
-  expense: [],
+  expense: localStorageExpenses(),
   editId: ''
 };
+
 
 const createExpense = (draftExpense: DraftExpense): Expense => {
   return {
