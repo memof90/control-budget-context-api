@@ -1,7 +1,16 @@
+import { useMemo } from "react";
+import { useBudget } from "../hooks/useBudget.hook"
 import AmountDisplay from "./AmountDisplay"
 
 
 const BudgetTracker = () => {
+
+    const {state} = useBudget();
+
+    const totalExepenses = useMemo(() => state.expense.reduce((total, expense) => expense.amount + total, 0),[state.expense]);
+
+    const remainigBudget = state.budget - totalExepenses;
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div className="flex justify-center">
@@ -16,15 +25,15 @@ const BudgetTracker = () => {
             </button>
             <AmountDisplay 
             label="Budget"
-            amount={300}
+            amount={state.budget}
             />
             <AmountDisplay 
             label="Avalible"
-            amount={200}
+            amount={remainigBudget}
             />
             <AmountDisplay 
             label="Spent"
-            amount={100}
+            amount={totalExepenses}
             />
         </div>
     </div>
