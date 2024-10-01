@@ -26,9 +26,11 @@ const ExpenseDetail = ({ expense }: ExpenseDetailProps) => {
     [expense]
   );
 
+
+
   const leadingActions = () => (
     <LeadingActions>
-      <SwipeAction onClick={() => console.info('swipe action triggered')}>
+      <SwipeAction onClick={() => dispatch({type: 'get-expense-by-id', payload: {id: expense.id}})}>
         Update
       </SwipeAction>
     </LeadingActions>

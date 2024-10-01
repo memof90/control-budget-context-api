@@ -3,7 +3,7 @@ import "react-date-picker/dist/DatePicker.css";
 import { categories } from "../data/categories";
 import { DraftExpense, Value } from "../types";
 import { useBudget } from "../hooks/useBudget.hook";
-import { useState, ChangeEvent, FormEvent } from "react";
+import { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import DatePicker from "react-date-picker";
 import ErrorMessage from "./ErrorMessage";
 
@@ -15,19 +15,28 @@ const ExpenseForm = () => {
     date: new Date(),
   });
 
-  const [error, setError] = useState('');
-  
-  const {dispatch} = useBudget();
+  const [error, setError] = useState("");
+
+  const { state, dispatch } = useBudget();
+
+  useEffect(() => {
+    if (state.editId) {
+      const editingExpense = state.expense.filter(
+        (currentExpense) => currentExpense.id === state.editId
+      )[0];
+      setExpense(editingExpense);
+    }
+  }, [state.editId, state.expense]);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement> | ChangeEvent<HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
-    const isAmountField = ['amount'].includes(name)
+    const isAmountField = ["amount"].includes(name);
     setExpense({
       ...expense,
-      [name]: isAmountField ? +value : value
-    })
+      [name]: isAmountField ? +value : value,
+    });
   };
 
   const handleChangeDate = (value: Value) => {
@@ -41,14 +50,21 @@ const ExpenseForm = () => {
     e.preventDefault();
 
     // Valid
-    if (Object.values(expense).includes('')) {
-      setError('All Fileds mandatory!')
-      return
+    if (Object.values(expense).includes("")) {
+      setError("All Fileds mandatory!");
+      return;
     }
 
-    // Add new expenses
+    // Add new expenses or ipdated expenses
 
-    dispatch({type: 'add-expense', payload: {expense}})
+    if (state.editId) {
+      dispatch({
+        type: "update-expense",
+        payload: { expense: { id: state.editId, ...expense } },
+      });
+    } else {
+      dispatch({ type: "add-expense", payload: { expense } });
+    }
 
     // restar State
     setExpense({
@@ -56,14 +72,13 @@ const ExpenseForm = () => {
       expenseName: "",
       category: "",
       date: new Date(),
-    })
-    
-  }
+    });
+  };
 
   return (
     <form onSubmit={handleSubmit}>
       <legend className="uppercase text-center text-2xl font-black border-b-4 border-blue-500 py-2">
-        New Expenses
+       {state.editId ? 'Save Expense' : 'New Expenses'}
       </legend>
 
       {error && <ErrorMessage>{error}</ErrorMessage>}
@@ -129,7 +144,7 @@ const ExpenseForm = () => {
       <input
         type="submit"
         className="bg-blue-600 cursor-pointer w-full p-2 text-white uppercase font-bold rounded-lg mt-5"
-        value={"Register Expenses"}
+        value={state.editId ? "save Expenses" : "Register Expenses"}
       />
     </form>
   );
